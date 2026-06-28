@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Madina | Our Story</title>
+    <style>
+        :root { --primary: #ff9f43; --dark: #0f0f11; --nav-bg: rgba(20, 20, 25, 0.75); }
+        body { margin:0; font-family: 'Poppins', sans-serif; background: var(--dark); color: #fff; }
+        
+        /* Premium Navbar */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background: var(--nav-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); position: fixed; width: 84%; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-size: 28px; font-weight: 900; color: #fff; text-decoration:none; letter-spacing: 1.5px; text-transform: uppercase;}
+        .logo span { color: var(--primary); }
+        nav { display: flex; gap: 10px; }
+        nav a { color: rgba(255, 255, 255, 0.7); text-decoration: none; padding: 10px 22px; font-weight: 600; font-size: 15px; transition: all 0.4s ease; border-radius: 30px; }
+        nav a:hover { color: #fff; background: rgba(255, 159, 67, 0.1); }
+        nav a.active { color: #000; background: linear-gradient(45deg, var(--primary), #ffb366); }
+
+        .about-container {
+            padding: 160px 8% 80px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            min-height: 60vh;
+        }
+        .about-img {
+            flex: 1;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: reveal 1s 0.2s forwards cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .about-img img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .about-info {
+            flex: 1;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: revealUp 1s 0.4s forwards cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .about-info h2 { font-size: 46px; color: var(--primary); margin-bottom: 25px; font-weight: 800; }
+        .about-info p { font-size: 18px; color: #bbb; line-height: 1.8; margin-bottom: 20px; }
+
+        @keyframes reveal { to { opacity: 1; transform: scale(1); } }
+        @keyframes revealUp { to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Al<span>Madina</span></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">Our Story</a>
+            <a href="menu.html">The Menu</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="about-container">
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600" alt="Our Kitchen">
+        </div>
+        <div class="about-info">
+            <h2>Crafting Premium Culinary Arts</h2>
+            <p>Founded with a passion for diversity, Royal Feast merges the fast-paced innovation of modern comfort street food with the slow-cooked, deeply aromatic heritage of Moroccan cuisine.</p>
+            <p>Every single spice is imported organically, and every single burger patty is hand-pressed daily to guarantee a flavor eruption with every single bite.</p>
+        </div>
+    </section>
+</body>
+</html>

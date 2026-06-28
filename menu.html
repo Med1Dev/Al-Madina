@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Feast | The Menu</title>
+    <style>
+        :root { 
+            --primary: #ff9f43; 
+            --dark: #0f0f11; 
+            --card-bg: #18181c;
+            --nav-bg: rgba(20, 20, 25, 0.75);
+        }
+        body { margin:0; font-family: 'Poppins', sans-serif; background: var(--dark); color: #fff; overflow-x: hidden; }
+        
+        /* Premium Navbar */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background: var(--nav-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); position: fixed; width: 84%; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-size: 28px; font-weight: 900; color: #fff; text-decoration:none; letter-spacing: 1.5px; text-transform: uppercase;}
+        .logo span { color: var(--primary); }
+        nav { display: flex; gap: 10px; }
+        nav a { color: rgba(255, 255, 255, 0.7); text-decoration: none; padding: 10px 22px; font-weight: 600; font-size: 15px; transition: all 0.4s ease; border-radius: 30px; }
+        nav a:hover { color: #fff; background: rgba(255, 159, 67, 0.1); }
+        nav a.active { color: #000; background: linear-gradient(45deg, var(--primary), #ffb366); }
+
+        .menu-wrapper { padding: 150px 8% 80px; text-align: center; }
+        .menu-wrapper h2 { font-size: 48px; margin-bottom: 15px; font-weight: 800; }
+        .menu-wrapper p { color: #aaa; margin-bottom: 40px; font-size: 16px; }
+
+        /* Enhanced Dynamic Filter Tabs */
+        .filter-buttons { display: flex; justify-content: center; gap: 15px; margin-bottom: 50px; }
+        .filter-btn {
+            background: rgba(255,255,255,0.03);
+            color: #fff;
+            border: 2px solid rgba(255,255,255,0.1);
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #000;
+            box-shadow: 0 8px 25px rgba(255,159,67,0.35);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Grid with Pop-in Animation */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 35px;
+        }
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            opacity: 1;
+            transform: scale(1);
+        }
+        .menu-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(255,159,67,0.15);
+            border-color: rgba(255,159,67,0.2);
+        }
+        .card-img { height: 240px; overflow: hidden; position: relative; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1); }
+        .menu-card:hover .card-img img { transform: scale(1.12); }
+        
+        .card-body { padding: 25px; text-align: left; }
+        .card-title { font-size: 22px; margin: 0 0 10px 0; font-weight: 700; color: #fff; }
+        .card-desc { color: #aaa; font-size: 14px; line-height: 1.6; margin-bottom: 20px; min-height: 65px; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px; }
+        .price { font-size: 22px; color: var(--primary); font-weight: 800; }
+        
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Royal<span>Feast</span></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">Our Story</a>
+            <a href="menu.html" class="active">The Menu</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <div class="menu-wrapper">
+        <h2>Our Culinary Masterpieces</h2>
+        <p>Filter through our handcrafted urban fast food and rich traditional Moroccan gastoronomy.</p>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterMenu('all')">Full Menu</button>
+            <button class="filter-btn" onclick="filterMenu('fastfood')">Gourmet Fast Food</button>
+            <button class="filter-btn" onclick="filterMenu('moroccan')">Moroccan Authentic</button>
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+            
+            <div class="menu-card fastfood">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger"></div>
+                <div class="card-body">
+                    <div class="card-title">The Volcano Burger</div>
+                    <div class="card-desc">Angus beef patty layered with molten cheddar, crispy jalapenos, and spicy signature lava glaze.</div>
+                    <div class="card-footer"><span class="price">$12.99</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card fastfood">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Pizza"></div>
+                <div class="card-body">
+                    <div class="card-title">Truffle Mushroom Pizza</div>
+                    <div class="card-desc">Woodfired artisan crust topped with wild mushrooms, rich mozzarella, and black truffle oil spray.</div>
+                    <div class="card-footer"><span class="price">$15.99</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card fastfood">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500" alt="Fried Chicken"></div>
+                <div class="card-body">
+                    <div class="card-title">Crunchy Buffalo Wings</div>
+                    <div class="card-desc">Crispy double-fried chicken wings tossed in tangy, spicy homemade buffalo sauce served with ranch.</div>
+                    <div class="card-footer"><span class="price">$10.50</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card fastfood">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=500" alt="Loaded Fries"></div>
+                <div class="card-body">
+                    <div class="card-title">Dynamite Loaded Fries</div>
+                    <div class="card-desc">Golden crisp rustic fries drenched in hot cheese sauce, minced beef, scallions, and special dressing.</div>
+                    <div class="card-footer"><span class="price">$8.99</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card moroccan">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=500" alt="Tagine"></div>
+                <div class="card-body">
+                    <div class="card-title">Royal Lamb Tagine</div>
+                    <div class="card-desc">Slow-cooked tender local lamb infused with saffron, sweet prunes, toasted almonds, and organic honey.</div>
+                    <div class="card-footer"><span class="price">$22.50</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card moroccan">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1633958941014-a951c51d6c8e?w=500" alt="Moroccan Couscous"></div>
+                <div class="card-body">
+                    <div class="card-title">Authentic Friday Couscous</div>
+                    <div class="card-desc">Traditional steamed, fluffy semolina grain crowned with slow-braised seasonal vegetables, chickpeas, and rich savory broth.</div>
+                    <div class="card-footer"><span class="price">$19.00</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card moroccan">
+                <div class="card-img"><img src="" alt="Pastilla"></div>
+                <div class="card-body">
+                    <div class="card-title">Seafood Pastilla</div>
+                    <div class="card-desc">Crispy golden filo pastry layers heavily stuffed with spiced shrimp, calamari, vermicelli, and coastal herbs.</div>
+                    <div class="card-footer"><span class="price">$24.00</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card moroccan">
+                <div class="card-img"><img src="https://kitchen.sayidaty.net/node/23052/%D8%B4%D9%88%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9/%D8%A7%D9%84%D8%B4%D9%88%D8%B1%D8%A8%D8%A9/%D9%88%D8%B5%D9%81%D8%A7%D8%AA" alt="Harira"></div>
+                <div class="card-body">
+                    <div class="card-title">Traditional Harira Soup</div>
+                    <div class="card-desc">A rich, hearty tomato-based soup loaded with lentils, chickpeas, fine herbs, and served with sweet dates.</div>
+                    <div class="card-footer"><span class="price">$7.50</span></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function filterMenu(category) {
+            const cards = document.querySelectorAll('.menu-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

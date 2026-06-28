@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Feast | Contact</title>
+    <style>
+        :root { --primary: #ff9f43; --dark: #0f0f11; --nav-bg: rgba(20, 20, 25, 0.75); }
+        body { margin:0; font-family: 'Poppins', sans-serif; background: var(--dark); color: #fff; }
+        
+        /* Premium Navbar */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background: var(--nav-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); position: fixed; width: 84%; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-size: 28px; font-weight: 900; color: #fff; text-decoration:none; letter-spacing: 1.5px; text-transform: uppercase;}
+        .logo span { color: var(--primary); }
+        nav { display: flex; gap: 10px; }
+        nav a { color: rgba(255, 255, 255, 0.7); text-decoration: none; padding: 10px 22px; font-weight: 600; font-size: 15px; transition: all 0.4s ease; border-radius: 30px; }
+        nav a:hover { color: #fff; background: rgba(255, 159, 67, 0.1); }
+        nav a.active { color: #000; background: linear-gradient(45deg, var(--primary), #ffb366); }
+
+        .contact-wrapper { padding: 160px 8% 50px; display: flex; gap: 50px; flex-wrap: wrap; animation: fadeInUp 1s cubic-bezier(0.25, 1, 0.5, 1); }
+        .contact-info-grid { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 25px; }
+        
+        .info-card {
+            background: #18181c;
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .info-card:hover { transform: translateX(12px); background: #202026; box-shadow: 0 15px 30px rgba(255,159,67,0.1); }
+        .info-card h3 { margin: 0 0 10px; color: var(--primary); font-size: 20px; }
+        .info-card p { margin: 0; color: #ccc; line-height: 1.6; font-size: 16px; }
+
+        .contact-form {
+            flex: 1.5;
+            min-width: 350px;
+            background: #18181c;
+            padding: 45px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+        .contact-form h2 { margin-top:0; margin-bottom:30px; font-size: 32px; font-weight: 800;}
+        .form-group { margin-bottom: 25px; }
+        .form-group input, .form-group textarea {
+            width: 95%;
+            padding: 16px;
+            background: #0f0f11;
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 15px rgba(255,159,67,0.25);
+        }
+        .submit-btn {
+            background: linear-gradient(45deg, var(--primary), #ffb366);
+            color: #000;
+            font-weight: 700;
+            border: none;
+            padding: 16px 45px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(255,159,67,0.3);
+        }
+        .submit-btn:hover { transform: scale(1.05) translateY(-2px); box-shadow: 0 8px 25px rgba(255,159,67,0.5); }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Royal<span>Feast</span></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">Our Story</a>
+            <a href="menu.html">The Menu</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <div class="contact-wrapper">
+        <div class="contact-info-grid">
+            <div class="info-card">
+                <h3>Our Location</h3>
+                <p></p>
+            </div>
+            <div class="info-card">
+                <h3>Phone & Reservations</h3>
+                <p>+212 626195751</p>
+            </div>
+            <div class="info-card">
+                <h3>Working Hours</h3>
+                <p>Mon - Sun: 12:00 PM - 11:30 PM</p>
+            </div>
+        </div>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+            <h2>Drop Us A Line</h2>
+            <div class="form-group">
+                <input type="text" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <textarea rows="5" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+    </div>
+</body>
+</html>
